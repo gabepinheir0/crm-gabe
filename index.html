@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1BigMedia CRM — Gabe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.14.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --bg-tertiary: #f0efec;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #9b9b96;
+    --border-light: rgba(0,0,0,0.08);
+    --border-mid: rgba(0,0,0,0.14);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --sidebar-w: 220px;
+    --diamond: #E6F1FB; --diamond-text: #0C447C;
+    --gold: #FAEEDA; --gold-text: #633806;
+    --silver: #F1EFE8; --silver-text: #444441;
+    --bronze: #FAECE7; --bronze-text: #712B13;
+    --green-bg: #EAF3DE; --green-text: #27500A;
+    --red-bg: #FCEBEB; --red-text: #791F1F;
+    --amber-bg: #FAEEDA; --amber-text: #633806;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1c1c1a;
+      --bg-secondary: #252523;
+      --bg-tertiary: #161614;
+      --text-primary: #f0efec;
+      --text-secondary: #9b9b96;
+      --text-tertiary: #6b6b66;
+      --border-light: rgba(255,255,255,0.08);
+      --border-mid: rgba(255,255,255,0.14);
+      --diamond: #0C447C; --diamond-text: #B5D4F4;
+      --gold: #412402; --gold-text: #FAC775;
+      --silver: #2C2C2A; --silver-text: #D3D1C7;
+      --bronze: #4A1B0C; --bronze-text: #F5C4B3;
+      --green-bg: #173404; --green-text: #C0DD97;
+      --red-bg: #501313; --red-text: #F7C1C1;
+      --amber-bg: #412402; --amber-text: #FAC775;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-tertiary); color: var(--text-primary); font-size: 14px; }
+  .app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: var(--bg-primary); border-right: 0.5px solid var(--border-light); display: flex; flex-direction: column; overflow: hidden; }
+  .logo { padding: 18px 16px 14px; border-bottom: 0.5px solid var(--border-light); }
+  .logo-brand { font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .1em; text-transform: uppercase; }
+  .logo-name { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+  .logo-sub { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+  .nav { padding: 10px 8px; flex: 1; overflow-y: auto; }
+  .nav-label { font-size: 10px; color: var(--text-tertiary); padding: 10px 8px 4px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; color: var(--text-secondary); border: none; background: none; width: 100%; text-align: left; transition: background .12s; }
+  .nav-item:hover { background: var(--bg-secondary); }
+  .nav-item.active { background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; }
+  .nav-item i { font-size: 16px; flex-shrink: 0; }
+  .sidebar-footer { padding: 12px 16px; border-top: 0.5px solid var(--border-light); font-size: 11px; color: var(--text-tertiary); }
+
+  /* MAIN */
+  .main { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .topbar { background: var(--bg-primary); border-bottom: 0.5px solid var(--border-light); padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+  .topbar h1 { font-size: 16px; font-weight: 600; flex: 1; }
+  .search-wrap { display: flex; align-items: center; gap: 8px; background: var(--bg-secondary); border: 0.5px solid var(--border-light); border-radius: var(--radius-md); padding: 7px 12px; }
+  .search-wrap input { border: none; background: none; outline: none; font-size: 13px; color: var(--text-primary); width: 200px; }
+  .search-wrap input::placeholder { color: var(--text-tertiary); }
+  .search-wrap i { color: var(--text-tertiary); font-size: 15px; }
+  .btn-primary { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; border: 0.5px solid var(--border-mid); background: var(--bg-primary); color: var(--text-primary); cursor: pointer; transition: background .12s; white-space: nowrap; }
+  .btn-primary:hover { background: var(--bg-secondary); }
+  .content { flex: 1; overflow-y: auto; padding: 20px; }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-diamond { background: var(--diamond); color: var(--diamond-text); }
+  .badge-gold { background: var(--gold); color: var(--gold-text); }
+  .badge-silver { background: var(--silver); color: var(--silver-text); }
+  .badge-bronze { background: var(--bronze); color: var(--bronze-text); }
+  .badge-active { background: var(--green-bg); color: var(--green-text); }
+  .badge-alert { background: var(--red-bg); color: var(--red-text); }
+  .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
+
+  /* CARDS & GRIDS */
+  .card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius-lg); padding: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .metric-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 14px 16px; }
+  .metric-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .metric-value { font-size: 22px; font-weight: 600; line-height: 1.2; }
+  .metric-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; }
+  .section-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
+  .divider { height: 0.5px; background: var(--border-light); margin: 14px 0; }
+
+  /* CLIENT CARDS */
+  .client-card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .client-card:hover { border-color: var(--border-mid); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; flex-shrink: 0; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .avatar-d { background: var(--diamond); color: var(--diamond-text); }
+  .avatar-g { background: var(--gold); color: var(--gold-text); }
+  .avatar-s { background: var(--silver); color: var(--silver-text); }
+  .avatar-b { background: var(--bronze); color: var(--bronze-text); }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .col { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .client-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .client-sub { font-size: 12px; color: var(--text-secondary); }
+
+  /* DETAIL PANEL */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 99; }
+  .overlay.open { display: block; }
+  .detail-panel { position: fixed; top: 0; right: -460px; bottom: 0; width: 440px; background: var(--bg-primary); border-left: 0.5px solid var(--border-light); overflow-y: auto; z-index: 100; padding: 20px; transition: right .22s ease; }
+  .detail-panel.open { right: 0; }
+  .close-btn { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-md); border: 0.5px solid var(--border-light); background: none; cursor: pointer; color: var(--text-secondary); font-size: 18px; float: right; }
+  .close-btn:hover { background: var(--bg-secondary); }
+
+  /* INFO ROWS */
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; border-bottom: 0.5px solid var(--border-light); }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-secondary); }
+  .info-val { font-weight: 500; text-align: right; max-width: 60%; }
+
+  /* PROGRESS */
+  .prog-bar { height: 5px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 3px; background: #1D9E75; transition: width .3s; }
+
+  /* CHECKLIST */
+  .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border-light); }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-box { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--border-mid); flex-shrink: 0; margin-top: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; background: var(--bg-primary); transition: background .12s; }
+  .chk-box.done { background: var(--green-bg); border-color: #1D9E75; }
+  .chk-box.done::after { content: '✓'; font-size: 11px; color: var(--green-text); font-weight: 700; }
+  .chk-text { font-size: 13px; line-height: 1.4; }
+  .chk-text.done { text-decoration: line-through; color: var(--text-tertiary); }
+
+  /* TABS & FILTERS */
+  .tab-bar { display: flex; gap: 0; margin-bottom: 16px; border-bottom: 0.5px solid var(--border-light); }
+  .tab { padding: 8px 16px; font-size: 13px; cursor: pointer; border: none; background: none; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -0.5px; font-weight: 500; }
+  .tab:hover { color: var(--text-primary); }
+  .tab.active { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 0.5px solid var(--border-light); background: var(--bg-primary); cursor: pointer; color: var(--text-secondary); transition: all .12s; }
+  .filter-btn:hover { border-color: var(--border-mid); }
+  .filter-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+
+  /* TABLE */
+  .tbl-wrap { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead tr { background: var(--bg-secondary); }
+  th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: .04em; text-transform: uppercase; }
+  td { padding: 11px 14px; font-size: 13px; border-top: 0.5px solid var(--border-light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  tbody tr { cursor: pointer; transition: background .1s; }
+  tbody tr:hover { background: var(--bg-secondary); }
+
+  /* CHANNEL PILL */
+  .ch-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; background: var(--bg-secondary); border: 0.5px solid var(--border-light); margin: 2px; }
+
+  /* RISK COLORS */
+  .risk-low { color: #1D9E75; font-weight: 500; }
+  .risk-mid { color: #BA7517; font-weight: 500; }
+  .risk-high { color: #A32D2D; font-weight: 500; }
+
+  /* EMPTY */
+  .empty { text-align: center; padding: 60px 20px; color: var(--text-tertiary); }
+  .empty i { font-size: 36px; display: block; margin-bottom: 10px; }
+
+  /* INPUT */
+  input[type=text], textarea, select {
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 7px 10px; font-size: 13px;
+    color: var(--text-primary); outline: none; width: 100%;
+    font-family: inherit;
+  }
+  input[type=text]:focus, textarea:focus, select:focus { border-color: var(--border-mid); }
+  label { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 4px; }
+
+  /* MODAL */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border-light); padding: 24px; width: 480px; max-height: 90vh; overflow-y: auto; }
+  .modal h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  .form-row { margin-bottom: 14px; }
+  .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-save { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; border: none; background: var(--text-primary); color: var(--bg-primary); cursor: pointer; }
+  .btn-cancel { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-md); font-size: 13px; border: 0.5px solid var(--border-mid); background: none; color: var(--text-secondary); cursor: pointer; margin-right: 8px; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .detail-panel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-brand">1BigMedia</div>
+      <div class="logo-name">CRM</div>
+      <div class="logo-sub">Especialista: Gabe</div>
+    </div>
+    <div class="nav">
+      <div class="nav-label">Principal</div>
+      <button class="nav-item active" onclick="showView('dashboard')"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+      <button class="nav-item" onclick="showView('clients')"><i class="ti ti-users"></i>Clientes</button>
+      <button class="nav-item" onclick="showView('channels')"><i class="ti ti-brand-youtube"></i>Canais</button>
+      <button class="nav-item" onclick="showView('checklist')"><i class="ti ti-checkbox"></i>Checklists</button>
+      <div class="nav-label">Filtrar por categoria</div>
+      <button class="nav-item" onclick="filterAndShow('0. Diamante')"><i class="ti ti-diamond"></i>Diamante</button>
+      <button class="nav-item" onclick="filterAndShow('1. Ouro')"><i class="ti ti-star"></i>Ouro</button>
+      <button class="nav-item" onclick="filterAndShow('2. Prata')"><i class="ti ti-medal"></i>Prata</button>
+      <button class="nav-item" onclick="filterAndShow('3. Bronze')"><i class="ti ti-award"></i>Bronze</button>
+    </div>
+    <div class="sidebar-footer">Atualizado: maio/2026</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="view-title">Dashboard</h1>
+      <div class="search-wrap">
+        <i class="ti ti-search"></i>
+        <input type="text" id="search-input" placeholder="Buscar cliente ou canal..." oninput="onSearch()">
+      </div>
+      <button class="btn-primary" onclick="openAddModal()"><i class="ti ti-plus"></i>Novo cliente</button>
+    </div>
+    <div class="content" id="main-content"></div>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeDetail()"></div>
+
+<!-- DETAIL PANEL -->
+<div class="detail-panel" id="detail-panel">
+  <button class="close-btn" onclick="closeDetail()"><i class="ti ti-x"></i></button>
+  <div id="detail-content" style="clear:both;padding-top:8px"></div>
+</div>
+
+<!-- ADD CLIENT MODAL -->
+<div class="modal-bg" id="add-modal">
+  <div class="modal">
+    <h2 id="modal-title">Novo cliente</h2>
+    <div class="form-2">
+      <div class="form-row"><label>Nome do cliente</label><input type="text" id="f-name" placeholder="ex: André Fernandes"></div>
+      <div class="form-row"><label>Categoria</label>
+        <select id="f-cat">
+          <option value="0. Diamante">Diamante</option>
+          <option value="1. Ouro">Ouro</option>
+          <option value="2. Prata" selected>Prata</option>
+          <option value="3. Bronze">Bronze</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-2">
+      <div class="form-row"><label>Nicho</label><input type="text" id="f-niche" placeholder="Igreja, Pastoral..."></div>
+      <div class="form-row"><label>Status</label>
+        <select id="f-status"><option>Ativo</option><option>Inativo</option><option>Em negociação</option></select>
+      </div>
+    </div>
+    <div class="form-2">
+      <div class="form-row"><label>Risco de churn</label>
+        <select id="f-risk"><option>Baixo</option><option>Médio</option><option>Alto</option></select>
+      </div>
+      <div class="form-row"><label>Complexidade</label>
+        <select id="f-complexity"><option>Baixo</option><option>Médio</option><option>Alto</option></select>
+      </div>
+    </div>
+    <div class="form-2">
+      <div class="form-row"><label>Receita 1BMG/ano (R$)</label><input type="text" id="f-rev" placeholder="0"></div>
+      <div class="form-row"><label>Receita média/mês (R$)</label><input type="text" id="f-revmo" placeholder="0"></div>
+    </div>
+    <div class="form-2">
+      <div class="form-row"><label>Modelo de negócio</label><input type="text" id="f-model" placeholder="70/30, Co-produção..."></div>
+      <div class="form-row"><label>Mínimo mensal</label><input type="text" id="f-min" placeholder="R$2.000"></div>
+    </div>
+    <div class="form-row"><label>Canais (separados por vírgula)</label><input type="text" id="f-channels" placeholder="Canal A, Canal B"></div>
+    <div class="form-row"><label>Foto (URL)</label><input type="text" id="f-photo" placeholder="https://..."></div>
+    <div class="form-row"><label>Observações</label><textarea id="f-obs" rows="2" placeholder="Notas importantes..."></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveClient()"><i class="ti ti-check"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CLIENTS_KEY = '1bm_clients_v2';
+const CHK_KEY = '1bm_checks_v2';
+
+const DEFAULT_CLIENTS = [
+  {id:1,name:"New Creation Church",specialist:"Gabe",category:"0. Diamante",niche:"Internacional",status:"Ativo",risk:"Baixo",complexity:"Médio",revenue2025:21218.73,rev1bmg:21218.73,revMonth:1768.23,effort:2,effortVal:126,model:"Co-produção",minFee:"R$18.000+",photo:"",obs:"13 canais em idiomas diferentes",channels:["New Creation TV Deutsch","New Creation TV Chinese","New Creation TV Cantonese","New Creation TV Japanese","New Creation TV French","New Creation TV Hebrew","New Creation TV Hindi","New Creation TV Russian","New Creation TV Ukrainian","New Creation TV Tamil","New Creation TV Thai","New Creation TV Khmer","New Creation TV Italian"],subs:[47400,94500,16400,24700,153000,4860,135000,32200,39200,13700,2490,3490,1500]},
+  {id:2,name:"André Fernandes",specialist:"Gabe",category:"1. Ouro",niche:"Pastor",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:297704.21,rev1bmg:44655.63,revMonth:3721.30,effort:8,effortVal:504,model:"Creator",minFee:"R$600",photo:"",obs:"Canal principal com alta relevância",channels:["André Fernandes"],subs:[1616101]},
+  {id:3,name:"Camila Barros",specialist:"Gabe",category:"1. Ouro",niche:"Pastoral",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:470901.76,rev1bmg:70635.26,revMonth:5886.27,effort:2,effortVal:126,model:"Creator",minFee:"-",photo:"",obs:"Objetivo: elevar classificação",channels:["Camila Barros"],subs:[1900000]},
+  {id:4,name:"ICTV",specialist:"Gabe",category:"2. Prata",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:36000,rev1bmg:36000,revMonth:3000,effort:8,effortVal:504,model:"75/25",minFee:"R$3.000",photo:"",obs:"",channels:["Igreja da Cidade Online"],subs:[136219]},
+  {id:5,name:"Jesus Copy",specialist:"Gabe",category:"1. Ouro",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:483601.76,rev1bmg:36270.13,revMonth:3022.51,effort:2,effortVal:126,model:"Creator",minFee:"-",photo:"",obs:"3 canais distintos",channels:["Jesus Copy Cortes","Jesus Copy Família","Jesus Copy"],subs:[2740000,476867,169907]},
+  {id:6,name:"Nick Vujicic",specialist:"Gabe",category:"1. Ouro",niche:"Coach",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:0,rev1bmg:0,revMonth:0,effort:2,effortVal:126,model:"90/10",minFee:"$1.000",photo:"",obs:"Não pagam; 90/10 split",channels:["Nick Vujicic"],subs:[33217]},
+  {id:7,name:"Raquel Lima",specialist:"Gabe",category:"1. Ouro",niche:"Ministério",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:100996.33,rev1bmg:61694.72,revMonth:5141.23,effort:8,effortVal:504,model:"70/30",minFee:"R$2.600",photo:"",obs:"Quase Diamante; objetivo elevar nível",channels:["Raquel Lima"],subs:[256000]},
+  {id:8,name:"Church of The City | Sergio Freitas",specialist:"Gabe",category:"2. Prata",niche:"Pastoral",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:24000,rev1bmg:24000,revMonth:2000,effort:2,effortVal:126,model:"15/85",minFee:"R$2.000",photo:"",obs:"Receita mas não outros critérios Prata",channels:["Church of the City","Sérgio Freitas"],subs:[4248,346]},
+  {id:9,name:"HG Media",specialist:"Gabe",category:"2. Prata",niche:"Entretenimento",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:614088.30,rev1bmg:61408.83,revMonth:5117.40,effort:2,effortVal:126,model:"90/10",minFee:"$100",photo:"",obs:"3 canais de música",channels:["Deep Chill Music","Deep Melody","The Classical"],subs:[71300,1900,120000]},
+  {id:10,name:"Igreja Cristã Mundial",specialist:"Gabe",category:"2. Prata",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:24000,rev1bmg:24000,revMonth:2000,effort:8,effortVal:504,model:"80/20",minFee:"R$2.000",photo:"",obs:"Quase Ouro",channels:["Igreja Cristã Mundial"],subs:[141361]},
+  {id:11,name:"Lagoinha",specialist:"Gabe",category:"2. Prata",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:101280.71,rev1bmg:20256.14,revMonth:1688.01,effort:8,effortVal:504,model:"80/20",minFee:"-",photo:"",obs:"Canal principal + Global",channels:["Lagoinha","Lagoinha Global"],subs:[793000,47100]},
+  {id:12,name:"Novos Começos TV",specialist:"Gabe",category:"2. Prata",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Alto",revenue2025:33723.38,rev1bmg:10117.01,revMonth:843.08,effort:8,effortVal:504,model:"70/30",minFee:"-",photo:"",obs:"Relevância e audiência Prata",channels:["Novos Começos TV"],subs:[407280]},
+  {id:13,name:"Oficial IBAB",specialist:"Gabe",category:"2. Prata",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:62973.33,rev1bmg:18892,revMonth:1574.33,effort:2,effortVal:126,model:"80/20",minFee:"R$500",photo:"",obs:"Igreja Batista Agua Branca",channels:["IBAB ( Igreja Batista Agua Branca )"],subs:[290000]},
+  {id:14,name:"Adalpha Church",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:1572.59,rev1bmg:471.78,revMonth:39.32,effort:2,effortVal:126,model:"70/30",minFee:"-",photo:"",obs:"",channels:["Ad Alpha"],subs:[96000]},
+  {id:15,name:"Discover Digital World",specialist:"Gabe",category:"3. Bronze",niche:"Entretenimento",status:"Ativo",risk:"Alto",complexity:"Baixo",revenue2025:69.95,rev1bmg:13.99,revMonth:1.17,effort:0.5,effortVal:31.50,model:"80/20",minFee:"$100",photo:"",obs:"Canal desmonetizado e removido do CMS",channels:["Discover Digital World"],subs:[181425]},
+  {id:16,name:"Igreja Batista Atitude",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Médio",complexity:"Baixo",revenue2025:0,rev1bmg:0,revMonth:0,effort:2,effortVal:126,model:"70/30",minFee:"R$800",photo:"",obs:"Sem receita",channels:["Igreja Batista Atitude"],subs:[301000]},
+  {id:17,name:"Igreja Batista do Povo",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:7200,rev1bmg:7200,revMonth:600,effort:2,effortVal:126,model:"70/30",minFee:"R$600",photo:"",obs:"",channels:["Igreja Batista do Povo"],subs:[18700]},
+  {id:18,name:"Igreja de Itaquera",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:1308.09,rev1bmg:392.43,revMonth:32.70,effort:0.5,effortVal:31.50,model:"30/25/20/15",minFee:"-",photo:"",obs:"",channels:["Igreja de Itaquera"],subs:[16500]},
+  {id:19,name:"Igreja Nasci para Deus",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Médio",complexity:"Baixo",revenue2025:105.76,rev1bmg:31.73,revMonth:2.64,effort:0.5,effortVal:31.50,model:"30/25/20/15",minFee:"-",photo:"",obs:"Não está no CMS",channels:["Igreja Nasci para Deus"],subs:[0]},
+  {id:20,name:"Luz Para o Caminho",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:21316.71,rev1bmg:7585.24,revMonth:632.10,effort:2,effortVal:126,model:"80/20",minFee:"-",photo:"",obs:"Hernandes / IPB",channels:["LPC"],subs:[244000]},
+  {id:21,name:"Ministério Ágape",specialist:"Gabe",category:"3. Bronze",niche:"Ministério",status:"Ativo",risk:"Médio",complexity:"Baixo",revenue2025:0.42,rev1bmg:0,revMonth:0,effort:0.5,effortVal:31.50,model:"30/25/20/15",minFee:"-",photo:"",obs:"Não está no CMS",channels:["Ministério Agape"],subs:[0]},
+  {id:22,name:"Missão Resgate",specialist:"Gabe",category:"3. Bronze",niche:"Igreja",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:4820.40,rev1bmg:964.08,revMonth:80.34,effort:0.5,effortVal:31.50,model:"80/20",minFee:"-",photo:"",obs:"",channels:["Missão Resgate"],subs:[79900]},
+  {id:23,name:"Quadrangular - Pr. Flamarion",specialist:"Gabe",category:"3. Bronze",niche:"Pastoral",status:"Ativo",risk:"Baixo",complexity:"Baixo",revenue2025:12463.30,rev1bmg:8400,revMonth:700,effort:2,effortVal:126,model:"30/25/20/15",minFee:"R$700",photo:"",obs:"",channels:["Quadrangular - Pr. Flamarion"],subs:[248000]},
+  {id:24,name:"The Gupta Digital",specialist:"Gabe",category:"3. Bronze",niche:"Entretenimento",status:"Ativo",risk:"Médio",complexity:"Alto",revenue2025:5331.88,rev1bmg:721.57,revMonth:60.13,effort:8,effortVal:504,model:"90/10",minFee:"$100",photo:"",obs:"3 canais: AmiT A4U, Pop Music Express, Maithili",channels:["AmiT A4U","Pop Music Express","Maithili"],subs:[122,46280,0]},
+  {id:25,name:"Xmart Digital pvt Ltd",specialist:"Gabe",category:"3. Bronze",niche:"Entretenimento",status:"Ativo",risk:"Médio",complexity:"Baixo",revenue2025:676.59,rev1bmg:563.20,revMonth:46.93,effort:0.5,effortVal:31.50,model:"90/10",minFee:"$100",photo:"",obs:"Não está no CMS",channels:["Haha Idea RK","Prema Comedy","Prahlad shashi vlogs"],subs:[0,0,0]},
+];
+
+const CHECKLISTS = {
+  "0. Diamante":{
+    daily:["Verificar anomalias no YouTube Studio","Checar reivindicações ativas","Monitorar comentários críticos","Verificar receita diária","Revisar thumbnails em destaque","Analisar tráfego das últimas 24h"],
+    weekly:["Relatório semanal de métricas (views, inscritos, CTR, watchtime)","Conferir grade de postagens cumprida","Verificar monetização em todos os canais","Analisar CPM/RPM vs semana anterior","Setup e metadados dos vídeos publicados","Atualizar dossiê do canal","Checar shorts, VODs e lives da semana","Enviar resumo ao cliente"],
+    monthly:["Relatório mensal completo (todas as métricas)","Comparar vs mês anterior e média do canal","Atualizar média do canal no dossiê","Listar pontos de atenção do mês","Escrever recomendações para próximo mês","Revisar histórico de anomalias","Checar status de monetização e reivindicações","Avaliar se classificação deve mudar","Atualizar receita no dossiê","Reunião de alinhamento com cliente"]
+  },
+  "1. Ouro":{
+    daily:["Verificar anomalias no YouTube Studio","Checar reivindicações ativas","Monitorar performance dos últimos vídeos"],
+    weekly:["Relatório semanal de métricas","Conferir grade de postagens","Verificar monetização","Setup e metadados dos vídeos","Atualizar dossiê do canal","Checar entrega de shorts, VODs e lives"],
+    monthly:["Relatório mensal completo","Comparar vs mês anterior","Atualizar média do canal","Pontos de atenção e recomendações","Revisar anomalias","Checar status de monetização","Avaliar reclassificação","Atualizar receita"]
+  },
+  "2. Prata":{
+    daily:["Verificar anomalias críticas","Checar reivindicações urgentes"],
+    weekly:["Checar métricas principais (views, inscritos, receita)","Conferir grade de postagens","Setup e metadados dos vídeos"],
+    monthly:["Relatório mensal simplificado","Comparar vs mês anterior","Pontos de atenção","Atualizar dossiê","Checar monetização e reivindicações"]
+  },
+  "3. Bronze":{
+    daily:[],
+    weekly:["Verificar anomalias","Checar monetização"],
+    monthly:["Relatório mensal básico","Checar reivindicações","Atualizar dossiê se necessário"]
+  }
+};
+
+// STATE - use localStorage for persistence
+function loadClients() {
+  try { const s = localStorage.getItem(CLIENTS_KEY); return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_CLIENTS)); } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_CLIENTS)); }
+}
+function saveClients() { try { localStorage.setItem(CLIENTS_KEY, JSON.stringify(CLIENTS)); } catch(e) {} }
+function loadChecks() { try { const s = localStorage.getItem(CHK_KEY); return s ? JSON.parse(s) : {}; } catch(e) { return {}; } }
+function saveChecks() { try { localStorage.setItem(CHK_KEY, JSON.stringify(checkStates)); } catch(e) {} }
+
+let CLIENTS = loadClients();
+let checkStates = loadChecks();
+let currentView = 'dashboard';
+let currentFilter = 'all';
+let searchQuery = '';
+let editingId = null;
+let editingClientId = null;
+
+// HELPERS
+function fmt(v) { return 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtN(v) { return Number(v||0).toLocaleString('pt-BR'); }
+function ini(name) { return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function avClass(cat) { return {' 0. Diamante':'avatar-d','1. Ouro':'avatar-g','2. Prata':'avatar-s','3. Bronze':'avatar-b'}[cat]||'avatar-b'; }
+function catBadge(cat) {
+  const map = {'0. Diamante':['badge-diamond','ti-diamond','Diamante'],'1. Ouro':['badge-gold','ti-star','Ouro'],'2. Prata':['badge-silver','ti-medal','Prata'],'3. Bronze':['badge-bronze','ti-award','Bronze']};
+  const [cls,ico,lbl] = map[cat]||['badge-bronze','ti-award','Bronze'];
+  return `<span class="badge ${cls}"><i class="ti ${ico}"></i>${lbl}</span>`;
+}
+function riskBadge(r) {
+  if(r==='Baixo') return `<span class="risk-low"><i class="ti ti-circle-check" style="font-size:13px"></i> Baixo</span>`;
+  if(r==='Médio') return `<span class="risk-mid"><i class="ti ti-alert-triangle" style="font-size:13px"></i> Médio</span>`;
+  return `<span class="risk-high"><i class="ti ti-alert-circle" style="font-size:13px"></i> Alto</span>`;
+}
+function nextId() { return CLIENTS.length ? Math.max(...CLIENTS.map(c=>c.id))+1 : 1; }
+
+function getFiltered() {
+  return CLIENTS.filter(c => {
+    const mc = currentFilter==='all' || c.category===currentFilter;
+    const ms = !searchQuery || c.name.toLowerCase().includes(searchQuery) || (c.channels||[]).some(ch=>ch.toLowerCase().includes(searchQuery)) || (c.niche||'').toLowerCase().includes(searchQuery);
+    return mc && ms;
+  });
+}
+
+// NAVIGATION
+function showView(v) {
+  currentView = v;
+  currentFilter = 'all';
+  document.getElementById('search-input').value = '';
+  searchQuery = '';
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const map = {dashboard:0,clients:1,channels:2,checklist:3};
+  const items = document.querySelectorAll('.nav-item');
+  if(items[map[v]!==undefined?map[v]:0]) items[map[v]!==undefined?map[v]:0].classList.add('active');
+  const titles = {dashboard:'Dashboard',clients:'Clientes',channels:'Canais',checklist:'Checklists'};
+  document.getElementById('view-title').textContent = titles[v]||v;
+  closeDetail();
+  render();
+}
+function filterAndShow(cat) { currentFilter=cat; showView('clients'); }
+function onSearch() { searchQuery=document.getElementById('search-input').value.toLowerCase().trim(); render(); }
+
+// RENDER ROUTER
+function render() {
+  const el = document.getElementById('main-content');
+  if(currentView==='dashboard') el.innerHTML = renderDashboard();
+  else if(currentView==='clients') el.innerHTML = renderClients();
+  else if(currentView==='channels') el.innerHTML = renderChannels();
+  else if(currentView==='checklist') el.innerHTML = renderChecklist();
+}
+
+// DASHBOARD
+function renderDashboard() {
+  const total = CLIENTS.length;
+  const totalRev = CLIENTS.reduce((s,c)=>s+(c.rev1bmg||0),0);
+  const totalCh = CLIENTS.reduce((s,c)=>s+(c.channels||[]).length,0);
+  const highRisk = CLIENTS.filter(c=>c.risk==='Alto').length;
+  const cats = ['0. Diamante','1. Ouro','2. Prata','3. Bronze'];
+  const catNames = ['Diamante','Ouro','Prata','Bronze'];
+  const catCls = ['badge-diamond','badge-gold','badge-silver','badge-bronze'];
+
+  const catRows = cats.map((cat,i)=>{
+    const cs = CLIENTS.filter(c=>c.category===cat);
+    const rev = cs.reduce((s,c)=>s+(c.rev1bmg||0),0);
+    return `<div class="info-row"><span class="info-label"><span class="badge ${catCls[i]}">${catNames[i]}</span></span><span class="info-val">${cs.length} clientes &middot; ${fmt(rev)}/ano</span></div>`;
+  }).join('');
+
+  const top5 = CLIENTS.slice().sort((a,b)=>(b.rev1bmg||0)-(a.rev1bmg||0)).slice(0,5);
+  const topRows = top5.map(c=>`
+    <div class="info-row" style="cursor:pointer" onclick="openDetail(${c.id})">
+      <span class="info-label" style="display:flex;align-items:center;gap:8px">
+        <div class="avatar ${avClass(c.category)}" style="width:28px;height:28px;font-size:11px;flex-shrink:0">${c.photo?`<img src="${c.photo}" alt="${c.name}">`:`${ini(c.name)}`}</div>
+        ${c.name}
+      </span>
+      <span class="info-val">${fmt(c.rev1bmg)}</span>
+    </div>`).join('');
+
+  const alerts = CLIENTS.filter(c=>c.risk!=='Baixo'||(c.obs||'').toLowerCase().includes('desmon')||(c.obs||'').toLowerCase().includes('não está no cms'));
+  const alertRows = alerts.length ? alerts.map(c=>`
+    <div class="info-row"><span class="info-label">${c.name}</span>
+    <span class="info-val">${riskBadge(c.risk)}</span></div>`).join('') :
+    `<div style="color:var(--text-tertiary);font-size:13px;padding:8px 0"><i class="ti ti-circle-check"></i> Nenhum alerta no momento</div>`;
+
+  return `
+  <div class="grid-4" style="margin-bottom:18px">
+    <div class="metric-card"><div class="metric-label">Clientes</div><div class="metric-value">${total}</div><div class="metric-sub">${totalCh} canais gerenciados</div></div>
+    <div class="metric-card"><div class="metric-label">Receita 1BMG / ano</div><div class="metric-value" style="font-size:17px">${fmt(totalRev)}</div><div class="metric-sub">Carteira total</div></div>
+    <div class="metric-card"><div class="metric-label">Receita média / mês</div><div class="metric-value" style="font-size:17px">${fmt(totalRev/12)}</div><div class="metric-sub">Projeção mensal</div></div>
+    <div class="metric-card"><div class="metric-label">Risco de churn</div><div class="metric-value" style="color:${highRisk>0?'#A32D2D':'#1D9E75'}">${highRisk}</div><div class="metric-sub">Clientes em atenção</div></div>
+  </div>
+  <div class="grid-2" style="margin-bottom:18px">
+    <div class="card"><div class="section-title">Distribuição por categoria</div>${catRows}</div>
+    <div class="card"><div class="section-title">Top clientes por receita</div>${topRows}</div>
+  </div>
+  <div class="card"><div class="section-title">Alertas e atenção</div>${alertRows}</div>`;
+}
+
+// CLIENTS
+function renderClients() {
+  const filtered = getFiltered();
+  const filters = `<div class="filter-row">
+    ${['all','0. Diamante','1. Ouro','2. Prata','3. Bronze'].map((f,i)=>{
+      const lbl = ['Todos','Diamante','Ouro','Prata','Bronze'][i];
+      return `<button class="filter-btn${currentFilter===f?' active':''}" onclick="currentFilter='${f}';render()">${lbl}</button>`;
+    }).join('')}
+  </div>`;
+  if(!filtered.length) return filters+`<div class="empty"><i class="ti ti-mood-empty"></i>Nenhum cliente encontrado</div>`;
+  const cards = filtered.map(c=>`
+    <div class="client-card" onclick="openDetail(${c.id})">
+      <div class="row" style="margin-bottom:12px">
+        <div class="avatar ${avClass(c.category)}">${c.photo?`<img src="${c.photo}" alt="${c.name}">`:`${ini(c.name)}`}</div>
+        <div class="col">
+          <div class="client-name">${c.name}</div>
+          <div class="client-sub">${(c.channels||[]).length} canal${(c.channels||[]).length!==1?'is':''} &middot; ${c.niche||''}</div>
+        </div>
+        ${catBadge(c.category)}
+      </div>
+      <div class="divider" style="margin:8px 0"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="color:var(--text-secondary)">Receita 1BMG/mês</span>
+        <span style="font-weight:600">${fmt(c.revMonth)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span style="color:var(--text-secondary)">Risco</span>
+        <span>${riskBadge(c.risk)}</span>
+      </div>
+    </div>`).join('');
+  return filters+`<div class="grid-3">${cards}</div>`;
+}
+
+// CHANNELS
+function renderChannels() {
+  const allCh = [];
+  CLIENTS.forEach(c=>{
+    (c.channels||[]).forEach((ch,i)=>{
+      allCh.push({client:c.name,cat:c.category,channel:ch,subs:(c.subs||[])[i]||0,revMonth:(c.revMonth||0)/Math.max((c.channels||[]).length,1),clientId:c.id});
+    });
+  });
+  const filtered = searchQuery ? allCh.filter(ch=>ch.channel.toLowerCase().includes(searchQuery)||ch.client.toLowerCase().includes(searchQuery)) : allCh;
+  const sorted = filtered.slice().sort((a,b)=>b.subs-a.subs);
+  return `<div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th style="width:32%">Canal</th>
+        <th style="width:24%">Cliente</th>
+        <th style="width:18%">Categoria</th>
+        <th style="width:14%;text-align:right">Inscritos</th>
+        <th style="width:12%;text-align:right">R$/mês</th>
+      </tr></thead>
+      <tbody>
+        ${sorted.map(ch=>`<tr onclick="openDetail(${ch.clientId})">
+          <td><i class="ti ti-brand-youtube" style="font-size:13px;color:var(--text-tertiary);margin-right:6px"></i>${ch.channel}</td>
+          <td style="color:var(--text-secondary)">${ch.client}</td>
+          <td>${catBadge(ch.cat)}</td>
+          <td style="text-align:right">${ch.subs?fmtN(ch.subs):'-'}</td>
+          <td style="text-align:right">${fmt(ch.revMonth)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// CHECKLIST
+function renderChecklist() {
+  const cats = ['0. Diamante','1. Ouro','2. Prata','3. Bronze'];
+  const catNames = ['Diamante','Ouro','Prata','Bronze'];
+  const activeCat = cats.includes(currentFilter) ? currentFilter : cats[0];
+  const cl = CHECKLISTS[activeCat];
+  const today = new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  const tabs = cats.map((cat,i)=>`<button class="tab${activeCat===cat?' active':''}" onclick="currentFilter='${cat}';render()">${catNames[i]}</button>`).join('');
+
+  function pct(period, items) {
+    if(!items.length) return 0;
+    const done = items.filter((_,i)=>checkStates[`${activeCat}|${period}|${i}`]).length;
+    return Math.round((done/items.length)*100);
+  }
+
+  const periods = [
+    {key:'daily',label:'Diário',icon:'ti-calendar-event',items:cl.daily},
+    {key:'weekly',label:'Semanal',icon:'ti-calendar-week',items:cl.weekly},
+    {key:'monthly',label:'Mensal',icon:'ti-calendar-month',items:cl.monthly}
+  ];
+
+  const sections = periods.map(p=>{
+    if(!p.items.length) return `<div class="card" style="margin-bottom:14px;color:var(--text-tertiary);font-size:13px"><i class="ti ${p.icon}"></i> ${p.label} — nenhuma tarefa para esta categoria</div>`;
+    const pc = pct(p.key, p.items);
+    const rows = p.items.map((task,i)=>{
+      const id = `${activeCat}|${p.key}|${i}`;
+      const done = !!checkStates[id];
+      return `<div class="chk-item">
+        <div class="chk-box${done?' done':''}" onclick="toggleChk('${id}')" role="checkbox" aria-checked="${done}" tabindex="0"></div>
+        <div class="chk-text${done?' done':''}">${task}</div>
+      </div>`;
+    }).join('');
+    return `<div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <i class="ti ${p.icon}" style="font-size:18px;color:var(--text-secondary)"></i>
+        <span class="section-title" style="margin:0;flex:1">${p.label}</span>
+        <span style="font-size:12px;color:var(--text-secondary);font-weight:600">${pc}%</span>
+      </div>
+      <div class="prog-bar" style="margin-bottom:14px"><div class="prog-fill" style="width:${pc}%"></div></div>
+      ${rows}
+    </div>`;
+  }).join('');
+
+  return `<div style="margin-bottom:6px;color:var(--text-secondary);font-size:13px"><i class="ti ti-clock" style="font-size:13px"></i> ${today}</div>
+  <div class="tab-bar">${tabs}</div>
+  ${sections}`;
+}
+
+function toggleChk(id) { checkStates[id]=!checkStates[id]; saveChecks(); render(); if(editingClientId) openDetail(editingClientId); }
+
+// DETAIL PANEL
+function openDetail(id) {
+  const c = CLIENTS.find(x=>x.id===id);
+  if(!c) return;
+  editingClientId = id;
+  const cl = CHECKLISTS[c.category]||{daily:[],weekly:[],monthly:[]};
+  const totalTasks = cl.daily.length+cl.weekly.length+cl.monthly.length;
+  const doneTasks = ['daily','weekly','monthly'].reduce((s,p)=>s+(cl[p]||[]).filter((_,i)=>checkStates[`${c.category}|${p}|${i}`]).length,0);
+  const pc = totalTasks ? Math.round((doneTasks/totalTasks)*100) : 0;
+
+  const chkSection = ['daily','weekly','monthly'].map((p,pi)=>{
+    const items = cl[p]||[];
+    if(!items.length) return '';
+    const labels = ['Diário','Semanal','Mensal'];
+    return `<div style="margin-bottom:6px;font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em">${labels[pi]}</div>
+    ${items.slice(0,3).map((task,i)=>{
+      const chkid=`${c.category}|${p}|${i}`;
+      const done=!!checkStates[chkid];
+      return `<div class="chk-item"><div class="chk-box${done?' done':''}" onclick="toggleChk('${chkid}')" role="checkbox" aria-checked="${done}" tabindex="0"></div><div class="chk-text${done?' done':''}" style="font-size:12px">${task}</div></div>`;
+    }).join('')}
+    ${items.length>3?`<div style="font-size:11px;color:var(--text-tertiary);margin:4px 0 10px"><i class="ti ti-dots-horizontal"></i> +${items.length-3} tarefas &middot; <span style="cursor:pointer;text-decoration:underline" onclick="showView('checklist');currentFilter='${c.category}';render()">ver todas</span></div>`:''}`;
+  }).join('');
+
+  document.getElementById('detail-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <div class="avatar ${avClass(c.category)}" style="width:56px;height:56px;font-size:18px">
+        ${c.photo?`<img src="${c.photo}" alt="${c.name}">`:`${ini(c.name)}`}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:16px;font-weight:600;margin-bottom:2px">${c.name}</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:6px">${c.niche||''} &middot; ${c.specialist||'Gabe'}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${catBadge(c.category)}<span class="badge badge-active">${c.status||'Ativo'}</span></div>
+      </div>
+    </div>
+    <div class="form-row" style="margin-bottom:14px">
+      <label>Foto do cliente (URL da imagem)</label>
+      <input type="text" placeholder="https://..." value="${c.photo||''}" oninput="updatePhoto(${id},this.value)">
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn-primary" style="flex:1" onclick="openEditModal(${id})"><i class="ti ti-edit"></i>Editar</button>
+      <button class="btn-primary" style="color:#A32D2D" onclick="deleteClient(${id})"><i class="ti ti-trash"></i>Remover</button>
+    </div>
+    <div class="divider"></div>
+    <div class="section-title">Informações</div>
+    <div class="info-row"><span class="info-label">Risco de churn</span><span class="info-val">${riskBadge(c.risk)}</span></div>
+    <div class="info-row"><span class="info-label">Complexidade</span><span class="info-val">${c.complexity||'-'}</span></div>
+    <div class="info-row"><span class="info-label">Modelo</span><span class="info-val">${c.model||'-'}</span></div>
+    <div class="info-row"><span class="info-label">Mínimo mensal</span><span class="info-val">${c.minFee||'-'}</span></div>
+    <div class="info-row"><span class="info-label">Esforço CM</span><span class="info-val">${c.effort||0}h/sem</span></div>
+    <div class="divider"></div>
+    <div class="section-title">Receita</div>
+    <div class="info-row"><span class="info-label">Receita canal 2025</span><span class="info-val">${fmt(c.revenue2025)}</span></div>
+    <div class="info-row"><span class="info-label">Receita 1BMG 2025</span><span class="info-val">${fmt(c.rev1bmg)}</span></div>
+    <div class="info-row"><span class="info-label">Média mensal</span><span class="info-val">${fmt(c.revMonth)}</span></div>
+    <div class="divider"></div>
+    <div class="section-title">Canais (${(c.channels||[]).length})</div>
+    <div style="margin-bottom:14px">${(c.channels||[]).map((ch,i)=>`<div class="ch-pill"><i class="ti ti-brand-youtube" style="font-size:12px"></i>${ch}${(c.subs||[])[i]?' &middot; '+fmtN((c.subs||[])[i]):''}`)  .join('')}</div>
+    ${c.obs?`<div class="card" style="background:var(--bg-secondary);margin-bottom:14px;font-size:12px;color:var(--text-secondary)"><i class="ti ti-info-circle"></i> ${c.obs}</div>`:''}
+    <div class="divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <div class="section-title" style="margin:0">Checklist</div>
+      <span style="font-size:12px;color:var(--text-secondary)">${doneTasks}/${totalTasks} &middot; ${pc}%</span>
+    </div>
+    <div class="prog-bar" style="margin-bottom:14px"><div class="prog-fill" style="width:${pc}%"></div></div>
+    ${chkSection}`;
+
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+
+function updatePhoto(id, url) {
+  const c = CLIENTS.find(x=>x.id===id);
+  if(c) { c.photo=url; saveClients(); }
+}
+
+function deleteClient(id) {
+  if(!confirm('Remover este cliente?')) return;
+  CLIENTS = CLIENTS.filter(c=>c.id!==id);
+  saveClients(); closeDetail(); render();
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  editingClientId = null;
+}
+
+// ADD / EDIT MODAL
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modal-title').textContent = 'Novo cliente';
+  ['f-name','f-niche','f-rev','f-revmo','f-model','f-min','f-channels','f-photo','f-obs'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('f-cat').value = '2. Prata';
+  document.getElementById('f-status').value = 'Ativo';
+  document.getElementById('f-risk').value = 'Baixo';
+  document.getElementById('f-complexity').value = 'Baixo';
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const c = CLIENTS.find(x=>x.id===id);
+  if(!c) return;
+  editingId = id;
+  document.getElementById('modal-title').textContent = 'Editar cliente';
+  document.getElementById('f-name').value = c.name||'';
+  document.getElementById('f-cat').value = c.category||'3. Bronze';
+  document.getElementById('f-niche').value = c.niche||'';
+  document.getElementById('f-status').value = c.status||'Ativo';
+  document.getElementById('f-risk').value = c.risk||'Baixo';
+  document.getElementById('f-complexity').value = c.complexity||'Baixo';
+  document.getElementById('f-rev').value = c.rev1bmg||0;
+  document.getElementById('f-revmo').value = c.revMonth||0;
+  document.getElementById('f-model').value = c.model||'';
+  document.getElementById('f-min').value = c.minFee||'';
+  document.getElementById('f-channels').value = (c.channels||[]).join(', ');
+  document.getElementById('f-photo').value = c.photo||'';
+  document.getElementById('f-obs').value = c.obs||'';
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function saveClient() {
+  const name = document.getElementById('f-name').value.trim();
+  if(!name) { alert('Nome obrigatório'); return; }
+  const channels = document.getElementById('f-channels').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const data = {
+    name, specialist:'Gabe',
+    category: document.getElementById('f-cat').value,
+    niche: document.getElementById('f-niche').value.trim(),
+    status: document.getElementById('f-status').value,
+    risk: document.getElementById('f-risk').value,
+    complexity: document.getElementById('f-complexity').value,
+    rev1bmg: parseFloat(document.getElementById('f-rev').value)||0,
+    revenue2025: parseFloat(document.getElementById('f-rev').value)||0,
+    revMonth: parseFloat(document.getElementById('f-revmo').value)||0,
+    model: document.getElementById('f-model').value.trim(),
+    minFee: document.getElementById('f-min').value.trim(),
+    channels: channels.length ? channels : [name],
+    subs: channels.map(()=>0),
+    photo: document.getElementById('f-photo').value.trim(),
+    obs: document.getElementById('f-obs').value.trim(),
+    effort: 2, effortVal: 126,
+  };
+  if(editingId) {
+    const idx = CLIENTS.findIndex(c=>c.id===editingId);
+    if(idx>=0) { CLIENTS[idx] = {...CLIENTS[idx],...data}; }
+  } else {
+    data.id = nextId();
+    CLIENTS.push(data);
+  }
+  saveClients(); closeModal(); render();
+}
+
+function closeModal() { document.getElementById('add-modal').classList.remove('open'); editingId=null; }
+
+// INIT
+render();
+</script>
+</body>
+</html>
